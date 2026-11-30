@@ -253,6 +253,44 @@
     }
   });
 
+  const stackMap = $('.stack-map');
+  const technology = $('#stack-technology');
+  const mapResults = $('.stack-map__results');
+  const projectStacks = cards.map(card => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    const title = $('.project-card__title', card).textContent;
+    link.href = '#' + card.id;
+    link.dataset.project = card.id;
+    link.textContent = title;
+    const thumbnail = $('.project-card__img', card).cloneNode(false);
+    thumbnail.removeAttribute('class');
+    thumbnail.alt = '';
+    link.prepend(thumbnail);
+    item.append(link);
+    mapResults.append(item);
+    return {item, tools: $$('.pill', card).map(pill => pill.textContent.trim())};
+  });
+  const technologies = [...new Set(projectStacks.flatMap(project => project.tools))];
+  technologies.sort((a, b) => a.localeCompare(b));
+  for (const name of technologies) technology.add(new Option(name, name));
+  if (technologies.includes('SQLite')) technology.value = 'SQLite';
+
+  function updateStackMap() {
+    let matches = 0;
+    for (const {item, tools} of projectStacks) {
+      item.hidden = !tools.includes(technology.value);
+      if (!item.hidden) matches++;
+    }
+    $('.stack-map__count').textContent = matches + (matches === 1 ? ' project' : ' projects') + ' using ' + technology.value;
+  }
+  if (technologies.length) {
+    updateStackMap();
+    technology.addEventListener('change', updateStackMap);
+    stackMap.hidden = false;
+  }
+  stackMap.addEventListener('toggle', scheduleNavigation);
+
   const dialog = $('#walkthrough');
   if (typeof dialog.showModal === 'function') {
     const tours = {
@@ -301,10 +339,19 @@
       $('.walk-detail', dialog).textContent = note;
     }
 
-    for (const link of $$('.screen-link')) {
-      const card = link.closest('.project-card');
+    for (const link of $$('.screen-link, .stack-map__results a')) {
+      const card = link.dataset.project ? document.getElementById(link.dataset.project) : link.closest('.project-card');
+      if (!tours[card.id]) continue;
       const title = $('.project-card__title', card).textContent;
-      $('.screen-action', link).textContent = 'Explore walkthrough';
+      const action = $('.screen-action', link);
+      if (action) {
+        action.textContent = 'Explore walkthrough';
+      } else {
+        const hint = document.createElement('span');
+        hint.className = 'stack-map__hint';
+        hint.textContent = 'Walkthrough';
+        link.append(hint);
+      }
       link.setAttribute('aria-label', 'Explore ' + title + ' walkthrough');
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', event => {
@@ -327,7 +374,9 @@
         dialog.scrollTop = 0;
       });
     }
-    dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
+    dialog.addEventListener('close', () => {
+      if (!dialog.open && document.activeElement === document.body) opener?.focus({preventScroll: true});
+    });
   }
 
   const status = $('.copy-status');

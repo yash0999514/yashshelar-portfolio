@@ -1556,3 +1556,82 @@ body:has(#walkthrough[open]) { overflow: hidden; }
   .walk-body { grid-template-columns: 1fr; gap: .85rem; }
   .walk-heading { padding: .75rem 1rem; }
 }
+
+/* A branching index connects each technology to its project walkthroughs. */
+.stack-map {
+  margin: .5rem 0 1.75rem;
+  border-block: 1px solid var(--border);
+  color: var(--text);
+}
+.stack-map summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-text);
+  list-style: none;
+}
+.stack-map summary::-webkit-details-marker { display: none; }
+.stack-map summary::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  margin-inline-end: .45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.stack-map[open] summary::after { transform: rotate(225deg); }
+.stack-map__body {
+  display: grid;
+  grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+  align-items: start;
+  max-width: 53rem;
+  padding: .65rem 0 1.25rem;
+}
+.stack-map__control label { display: block; margin-bottom: .3rem; font-weight: 600; }
+.stack-map__control select {
+  width: 100%;
+  min-height: 44px;
+  padding: .45rem .6rem;
+  border: 1px solid var(--accent-text);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.stack-map__count { margin-top: .5rem; font-size: .9rem; color: var(--text-muted); }
+.stack-map__results { list-style: none; padding-left: 2rem; }
+.stack-map__results li { position: relative; border-inline-start: 1px solid var(--accent-text); padding: .18rem 0 .18rem 1.2rem; }
+.stack-map__results li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 1.2rem;
+  height: 1px;
+  background: var(--accent-text);
+}
+.stack-map__results a {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-height: 48px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: var(--surface);
+  font-weight: 600;
+}
+.stack-map__results a:is(:hover, :focus-visible) { background: var(--accent-subtle); color: var(--accent-text); }
+.stack-map__hint { margin-inline-start: auto; color: var(--text-muted); font-size: .875rem; font-weight: 400; }
+.stack-map__results img { flex: none; width: 3.5rem; height: 2.25rem; object-fit: cover; object-position: top; border: 1px solid var(--border); border-radius: .2rem; }
+@media (max-width: 600px) {
+  .stack-map__body { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  .stack-map__results { padding-left: .75rem; }
+  .stack-map__results img { width: 2.75rem; height: 1.9rem; }
+  .stack-map__results a { flex-wrap: wrap; column-gap: .5rem; row-gap: .15rem; }
+}
