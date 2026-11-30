@@ -488,14 +488,6 @@ ul { list-style: none; }
   100% { background-position: 0% 50%; }
 }
 
-.hero__description {
-  font-size: 1.08rem;
-  line-height: 1.8;
-  color: var(--text-muted);
-  margin-bottom: 36px;
-  max-width: 540px;
-}
-
 .hero__cta {
   display: flex;
   gap: 16px;
@@ -533,7 +525,6 @@ ul { list-style: none; }
     padding: 110px 24px 60px;
   }
   .hero__portrait { order: -1; }
-  .hero__description { margin-left: auto; margin-right: auto; }
   .hero__cta { justify-content: center; }
 }
 
@@ -1538,10 +1529,9 @@ html:not(.first-visit) .preloader { display: none; }
 
 .hero__name { font-size: clamp(3.2rem, 7.8vw, 6.8rem); line-height: 1.02; letter-spacing: -.065em; margin: .5rem 0 1rem; }
 .hero__name em { color: var(--accent-text); font-family: Georgia, serif; font-weight: 400; }
-.hero__title { font-size: clamp(1rem, 1.5vw, 1.3rem); margin: 0; }
+.hero__title { font-size: clamp(1rem, 1.5vw, 1.3rem); margin: 0 0 1.75rem; }
 .hero__portrait { position: relative; flex-direction: column; align-items: center; }
-.hero__portrait figcaption { display: flex; align-items: center; gap: .6rem; margin: .65rem 0 0; color: var(--text-muted); font-size: .9rem; }
-.portrait-rule { width: 1.65rem; height: 2px; background: var(--accent); }
+.hero__city { font-weight: 400; color: var(--text-muted); white-space: nowrap; }
 .screen-link { display: block; color: var(--accent-text); border-radius: var(--radius); }
 .screen-caption { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: .45rem .25rem; font-size: .94rem; font-weight: 600; }
 .screen-link:hover .screen-action, .walk-full { text-decoration: underline; text-underline-offset: .2em; }
