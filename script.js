@@ -78,9 +78,37 @@
   });
 
   if (themeToggle) {
+    let transition;
+    let requestedTheme;
     themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+      const current = transition ? requestedTheme : root.dataset.theme;
+      requestedTheme = current === 'dark' ? 'light' : 'dark';
+      if (transition) {
+        transition.skipTransition();
+        applyTheme(requestedTheme, true);
+        return;
+      }
+      if (motion.matches || typeof document.startViewTransition !== 'function') {
+        applyTheme(requestedTheme, true);
+        return;
+      }
+      const bounds = themeToggle.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2;
+      const y = bounds.top + bounds.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty('--eclipse-origin', x + 'px ' + y + 'px');
+      root.style.setProperty('--eclipse-radius', Math.ceil(radius) + 'px');
+      root.classList.add('theme-eclipse');
+      transition = document.startViewTransition(() => applyTheme(requestedTheme, true));
+      transition.finished.then(() => {
+        root.classList.remove('theme-eclipse');
+        root.style.removeProperty('--eclipse-origin');
+        root.style.removeProperty('--eclipse-radius');
+        transition = null;
+      });
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches) transition?.skipTransition();
     });
   }
 

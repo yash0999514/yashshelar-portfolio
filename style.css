@@ -338,6 +338,26 @@ ul { list-style: none; }
   transform: rotate(15deg);
 }
 
+/* Let the circular boundary carry the color change across the viewport. */
+.theme-eclipse *, .theme-eclipse *::before, .theme-eclipse *::after {
+  transition-duration: 0s !important;
+}
+.theme-eclipse::view-transition { pointer-events: none; }
+.theme-eclipse::view-transition-old(root),
+.theme-eclipse::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-eclipse::view-transition-new(root) {
+    animation: theme-eclipse-in .52s cubic-bezier(.45, 0, .22, 1) both;
+  }
+}
+@keyframes theme-eclipse-in {
+  from { clip-path: circle(0 at var(--eclipse-origin)); }
+  to { clip-path: circle(var(--eclipse-radius) at var(--eclipse-origin)); }
+}
+
 .theme-toggle__icon { display: none; }
 
 [data-theme="light"] .theme-toggle__icon--moon { display: block; }
