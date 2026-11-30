@@ -24,32 +24,33 @@
   const tiltCards     = $$('[data-tilt]');
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
   /* ─── PRELOADER ─── */
-  let preloaderDismissed = false;
-  function dismissPreloader() {
-    if (!preloader || preloaderDismissed) return;
-    preloaderDismissed = true;
-    if (motion.matches || !document.documentElement.classList.contains('first-visit')) {
-      preloader.style.display = 'none';
-      return;
-    }
-    setTimeout(() => {
-      preloader.classList.add('done');
-      setTimeout(() => {
-        preloader.style.display = 'none';
-      }, 1100);
-    }, 350);
+  const root = document.documentElement;
+  const replayIntro = $('#replay-intro');
+  const endIntro = () => root.classList.remove('first-visit');
+  preloader.addEventListener('animationend', event => {
+    if (event.animationName === 'curtain-finish') endIntro();
+  });
+  // Visitors can use the page immediately, including during the first frame.
+  for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart']) {
+    window.addEventListener(type, endIntro, {passive: true, capture: true});
   }
-
-  if (document.readyState !== 'loading') {
-    dismissPreloader();
-  } else {
-    document.addEventListener('DOMContentLoaded', dismissPreloader);
+  window.addEventListener('pageshow', event => { if (event.persisted) endIntro(); });
+  window.addEventListener('hashchange', endIntro);
+  function syncMotion() {
+    replayIntro.hidden = motion.matches;
+    if (motion.matches) endIntro();
   }
-  setTimeout(dismissPreloader, 1200);
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) document.documentElement.classList.remove('first-visit');
+  motion.addEventListener('change', syncMotion);
+  syncMotion();
+  replayIntro.addEventListener('click', () => {
+    if (motion.matches) return;
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: 'instant'});
+    $('.brand').focus({preventScroll: true});
+    root.classList.add('first-visit');
   });
 
   /* ─── DARK MODE ─── */
@@ -160,6 +161,8 @@
   function updateNavigation() {
     scrollFrame = 0;
     const threshold = Math.max(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop), header.offsetHeight) + 12;
+    const travel = root.scrollHeight - innerHeight;
+    header.style.setProperty('--read-progress', travel > 0 ? Math.min(1, Math.max(0, scrollY / travel)) : 0);
     const atBottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
     mark([...navLinks, ...mobileLinks], atBottom ? 'contact' : current(sections, threshold));
     const menuHeight = projectMenu.querySelector('summary').offsetHeight;
@@ -206,6 +209,7 @@
   if (!motion.matches) {
     tiltCards.forEach((card) => {
       card.addEventListener('mousemove', (e) => {
+        if (motion.matches || !finePointer.matches) return;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -221,21 +225,6 @@
         card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
       });
     });
-
-    const scrollTiltObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !entry.target.matches(':hover')) {
-            const ratio = entry.intersectionRatio;
-            const tiltAngle = (1 - ratio) * 2.5;
-            entry.target.style.transform = `perspective(1000px) rotateX(${tiltAngle}deg)`;
-          }
-        });
-      },
-      { threshold: Array.from({ length: 16 }, (_, i) => i / 15) }
-    );
-
-    tiltCards.forEach((card) => scrollTiltObserver.observe(card));
   }
 
   const gallery = $('.views');

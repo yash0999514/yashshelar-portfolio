@@ -72,9 +72,7 @@
 
   <!-- ═══════════ PRELOADER ═══════════ -->
   <div id="preloader" class="preloader" aria-hidden="true">
-    <div class="preloader__left"></div>
-    <div class="preloader__right"></div>
-    <div class="preloader__stroke"></div>
+    <span class="preloader__seam"></span>
   </div>
 
   <!-- ═══════════ HEADER / NAV ═══════════ -->
@@ -119,7 +117,7 @@
     <section id="home" class="hero">
       <div class="hero__bg-gradient" aria-hidden="true"></div>
       <div class="container hero__grid">
-        <div class="hero__content reveal">
+        <div class="hero__content">
           <h1 class="hero__name">Yash <em>Shelar</em></h1>
           <p class="hero__title"><span class="gradient-text">Full-stack</span> developer <span class="hero__city">· Mumbai</span></p>
           <div class="hero__cta">
@@ -127,7 +125,7 @@
             <a href="#contact" class="btn btn--outline">Contact me</a>
           </div>
         </div>
-        <figure class="hero__portrait reveal">
+        <figure class="hero__portrait">
           <div class="hero__img-wrapper">
             <img src="assets/hero.webp" alt="Portrait of Yash Shelar" width="1000" height="1000" fetchpriority="high" class="hero__img">
           </div>
@@ -485,6 +483,7 @@
         </a>
       </div>
       <p class="site-footer__tagline">Built with ❤️ by Yash Shelar</p>
+      <button id="replay-intro" class="site-footer__top" type="button" hidden>Replay intro</button>
       <button id="footer-top" class="site-footer__top" type="button" aria-label="Scroll back to top">
         Back to top ↑
       </button>
