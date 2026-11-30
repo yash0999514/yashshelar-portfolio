@@ -1473,13 +1473,31 @@ html:not(.first-visit) .preloader { display: none; }
 .bento__item figcaption { padding: .45rem .8rem; font-size: .8rem; color: var(--text-muted); }
 .bento__item figcaption a, .bento__item a.bento__text { color: var(--accent-text); text-decoration: underline; }
 .bento__item--stat { text-align: left; }
-.work-layout { display: grid; grid-template-columns: minmax(9rem,.21fr) minmax(0,1fr); align-items: start; gap: clamp(1.4rem,3vw,2.5rem); }
+.work-layout { display: grid; grid-template-columns: minmax(12.5rem,.25fr) minmax(0,1fr); align-items: start; gap: clamp(1.4rem,3vw,2.5rem); }
 .works { min-width: 0; }
 .project-index { position: sticky; top: calc(var(--nav-height) + 28px); }
-.project-index p, .mobile-index summary { font-weight: 650; }
-.project-index nav a { display: block; padding: .6rem .75rem; border-left: 2px solid var(--border); color: var(--text-muted); }
+.mobile-index summary { font-weight: 650; }
+.project-index nav a {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 48px;
+  padding: .42rem .6rem;
+  color: var(--text-muted);
+  border-inline-start: 2px solid var(--border);
+}
+.project-index nav img {
+  flex: none;
+  width: 3.5rem;
+  height: 2.25rem;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--border);
+  border-radius: .25rem;
+}
+.project-index nav a:is(:hover, :focus-visible) { color: var(--accent-text); text-decoration: underline; }
 .project-index nav a[aria-current] { border-color: var(--accent); color: var(--accent-text); background: var(--accent-subtle); }
-.project-index p { margin-bottom: .6rem; }
+.project-index nav a[aria-current] img { border-color: var(--accent); }
 .mobile-index { display: none; }
 .project-card { padding: clamp(1.25rem,2.5vw,2.25rem); gap: clamp(1.5rem,3vw,2.5rem); }
 .project-card__number { color: var(--amber-text); opacity: 1; }

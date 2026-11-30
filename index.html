@@ -28,7 +28,7 @@
   <meta property="og:description" content="Yash Shelar is a full-stack developer in Mumbai working with Python, Flask and JavaScript. Explore his document analysis, student services and desktop applications.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.yashshelar.me/">
-  <meta property="og:image" content="https://www.yashshelar.me/assets/selected-work-2026.jpg?v=2">
+  <meta property="og:image" content="https://www.yashshelar.me/assets/selected-work-2026.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -39,7 +39,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yash Shelar — Full-Stack Developer">
   <meta name="twitter:description" content="Yash Shelar is a full-stack developer in Mumbai working with Python, Flask and JavaScript. Explore his document analysis, student services and desktop applications.">
-  <meta name="twitter:image" content="https://www.yashshelar.me/assets/selected-work-2026.jpg?v=2">
+  <meta name="twitter:image" content="https://www.yashshelar.me/assets/selected-work-2026.jpg?v=3">
 
   <!-- Favicon & Canonical -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -89,7 +89,7 @@
     </nav>
 
     <div class="header-actions">
-      <a class="header-resume" href="/assets/resume.pdf">Résumé</a>
+      <a class="header-resume" href="/assets/resume.pdf" aria-label="Resume (PDF)">Resume</a>
       <button id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" type="button">
         <svg class="theme-toggle__icon theme-toggle__icon--sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         <svg class="theme-toggle__icon theme-toggle__icon--moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -122,7 +122,7 @@
         <div class="hero__content reveal">
           <p class="hero__title"><span class="gradient-text">Full-stack</span> developer</p>
           <h1 class="hero__name">Yash <em>Shelar</em></h1>
-          <p class="hero__description">I work with Python and JavaScript on document analysis, student services and desktop tools. Explore the screens and the code behind each project.</p>
+          <p class="hero__description">I use Python and JavaScript to make paperwork easier to navigate, from finding a clause in a scanned document to tracking a certificate request.</p>
           <div class="hero__cta">
             <a href="#projects" class="btn btn--primary">View projects</a>
             <a href="#contact" class="btn btn--outline">Contact me</a>
@@ -140,12 +140,25 @@
     <!-- ═══════════ PROJECTS ═══════════ -->
     <section id="projects" class="projects section">
       <div class="container">
-        <h2 class="section__heading reveal">Selected projects</h2>
+        <h2 class="section__heading reveal">Projects</h2>
 
         <div class="work-layout">
         <aside class="project-index">
-          <nav class="desktop-index" aria-label="Project index"><p>Project index</p><a href="#ai-doc">AI DOC</a><a href="#requisitions">Requisition Portal</a><a href="#vaultx">VaultX</a><a href="#speech-to-text">Speech2Text</a></nav>
-          <details class="mobile-index"><summary>Jump to project</summary><nav aria-label="Project index"><a href="#ai-doc">AI DOC</a><a href="#requisitions">Requisition Portal</a><a href="#vaultx">VaultX</a><a href="#speech-to-text">Speech2Text</a></nav></details>
+          <nav class="desktop-index" aria-label="Project index">
+              <a href="#ai-doc"><img src="assets/project-1.webp" alt="" width="56" height="36" loading="lazy"><span>AI DOC</span></a>
+              <a href="#requisitions"><img src="assets/project-2.webp" alt="" width="56" height="36" loading="lazy"><span>Requisition Portal</span></a>
+              <a href="#vaultx"><img src="assets/project-3-vaultx.webp" alt="" width="56" height="36" loading="lazy"><span>VaultX</span></a>
+              <a href="#speech-to-text"><img src="assets/project-4.webp" alt="" width="56" height="36" loading="lazy"><span>Speech2Text</span></a>
+          </nav>
+          <details class="mobile-index">
+            <summary>Jump to project</summary>
+            <nav aria-label="Project index">
+              <a href="#ai-doc"><img src="assets/project-1.webp" alt="" width="56" height="36" loading="lazy"><span>AI DOC</span></a>
+              <a href="#requisitions"><img src="assets/project-2.webp" alt="" width="56" height="36" loading="lazy"><span>Requisition Portal</span></a>
+              <a href="#vaultx"><img src="assets/project-3-vaultx.webp" alt="" width="56" height="36" loading="lazy"><span>VaultX</span></a>
+              <a href="#speech-to-text"><img src="assets/project-4.webp" alt="" width="56" height="36" loading="lazy"><span>Speech2Text</span></a>
+            </nav>
+          </details>
         </aside>
         <div class="works">
         <!-- Project 01: AI-DOC-ANALYZE -->
@@ -394,13 +407,13 @@
           <div class="education__card">
             <h3 class="education__degree">B.Tech, Electronics &amp; Computer Science</h3>
             <p class="education__school">Vidyalankar Institute of Technology, Mumbai</p>
-            <p class="education__year">2026 – present</p>
+            <p class="education__year">2026 – 2029 (expected)</p>
           </div>
 
           <div class="education__card">
             <h3 class="education__degree">Diploma, Information Technology</h3>
             <p class="education__school">Government Polytechnic Thane</p>
-            <p class="education__year">2023 – 2026</p>
+            <p class="education__year">2023 – 2026 · 93.41% overall</p>
           </div>
 
         </div>
