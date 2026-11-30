@@ -245,12 +245,90 @@
     event.preventDefault();
     const img = $('#vaultx .project-card__img');
     img.src = link.href;
+    $('#vaultx .screen-link').href = link.href;
     img.alt = link.dataset.alt;
     for (const item of $$('a', gallery)) {
       if (item === link) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
     }
   });
+
+  const dialog = $('#walkthrough');
+  if (typeof dialog.showModal === 'function') {
+    const tours = {
+      'ai-doc': [
+        ['Source file', 'The document panel identifies the file and lets the reader download the original alongside the analysis.', [2, 12, 22, 69]],
+        ['Summary', 'The overview brings the main purpose and summary together. The adjacent tabs separate key points, dates and obligations.', [27, 30, 41, 52]],
+        ['Questions', 'The assistant accepts questions about this document and keeps the conversation beside the source material.', [70, 12, 28, 85]]
+      ],
+      requisitions: [
+        ['Request form', 'A student enters their department, application date and identification details before choosing the request type.', [6, 62, 87, 36]],
+        ['Track status', 'Students can look up a submitted request and download its PDF from the tracking view.', [21, 42, 15, 7]],
+        ['Staff review', 'The administrative portal lets staff record a decision and update the request status.', [36, 42, 17, 7]]
+      ],
+      vaultx: [
+        ['Dashboard', 'The dashboard shows recent documents and approaching expiry dates together.', [19, 18, 78, 44]],
+        ['Library', 'The library lists saved documents with their categories and expiry dates.', [19, 15, 78, 49]],
+        ['Expiry alerts', 'The expiry view brings time-sensitive documents together so the user can review what needs renewing.', [19, 14, 78, 48]]
+      ],
+      'speech-to-text': [
+        ['Calibrate', 'The noise setting changes how long the recognizer samples background sound before transcription.', [2, 13, 24, 7]],
+        ['Audio input', 'Start live subtitles with the microphone, or choose Transcribe Audio File to open a recording.', [2, 93, 68, 6]],
+        ['Transcript', 'Recognized speech appears in an editable text area. A user can correct a word directly in the transcript.', [14, 21, 70, 26]]
+      ]
+    };
+    const controls = $('.walk-steps', dialog);
+    const preview = $('.walk-canvas img', dialog);
+    const region = $('.walk-region', dialog);
+    const fullSize = $('.walk-full', dialog);
+    let opener;
+    let selectedCard;
+
+    function selectStep(index) {
+      const [label, note, bounds] = tours[selectedCard.id][index];
+      const tabs = $$('.views a', selectedCard);
+      const source = tabs[index];
+      const screen = $('.project-card__img', selectedCard);
+      preview.src = source ? source.href : screen.src;
+      preview.alt = source ? source.dataset.alt : screen.alt;
+      fullSize.href = preview.src;
+      ['left', 'top', 'width', 'height'].forEach((prop, i) => {
+        region.style[prop] = bounds[i] + '%';
+      });
+      for (const button of controls.children) {
+        button.setAttribute('aria-pressed', String(button.textContent === label));
+      }
+      $('.walk-detail', dialog).textContent = note;
+    }
+
+    for (const link of $$('.screen-link')) {
+      const card = link.closest('.project-card');
+      const title = $('.project-card__title', card).textContent;
+      $('.screen-action', link).textContent = 'Explore walkthrough';
+      link.setAttribute('aria-label', 'Explore ' + title + ' walkthrough');
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectedCard = card;
+        opener = link;
+        $('#walk-title').textContent = title;
+        controls.replaceChildren();
+        tours[card.id].forEach(([label], index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = label;
+          button.addEventListener('click', () => selectStep(index));
+          controls.append(button);
+        });
+        const views = $$('.views a', card);
+        selectStep(Math.max(0, views.findIndex(item => item.hasAttribute('aria-current'))));
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    }
+    dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
+  }
 
   const status = $('.copy-status');
   let clearStatus;

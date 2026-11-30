@@ -941,32 +941,6 @@ ul { list-style: none; }
   display: block;
 }
 
-/* Hover overlay */
-.project-card__overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(68, 72, 173, 0.88);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
-  opacity: 0;
-  border-radius: var(--radius);
-  transition: opacity var(--duration) var(--ease);
-  cursor: pointer;
-}
-
-[data-theme="dark"] .project-card__overlay {
-  background: rgba(79, 70, 229, 0.88);
-}
-
-.project-card__preview:hover .project-card__overlay {
-  opacity: 1;
-}
-
 @media (max-width: 900px) {
   .project-card {
     grid-template-columns: 1fr;
@@ -1511,7 +1485,6 @@ html:not(.first-visit) .preloader { display: none; }
 .project-card__number { color: var(--amber-text); opacity: 1; }
 .project-card__status::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: var(--amber); }
 .project-card__status--live::before { background: var(--status-live-fg); }
-.project-card__overlay:focus-visible { opacity: 1; outline-offset: -4px; }
 .views { order: 3; grid-column: 1/-1; display: flex; gap: 1rem; flex-wrap: wrap; }
 .views a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); text-decoration: underline; }
 .views a[aria-current] { font-weight: 700; color: var(--text); }
@@ -1543,4 +1516,35 @@ html:not(.first-visit) .preloader { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-tilt] { transform: none !important; }
+}
+
+.hero__name { font-size: clamp(3.2rem, 7.8vw, 6.8rem); line-height: 1.02; letter-spacing: -.065em; margin: .5rem 0 1rem; }
+.hero__name em { color: var(--accent-text); font-family: Georgia, serif; font-weight: 400; }
+.hero__title { font-size: clamp(1rem, 1.5vw, 1.3rem); margin: 0; }
+.hero__portrait { position: relative; flex-direction: column; align-items: center; }
+.hero__portrait figcaption { display: flex; align-items: center; gap: .6rem; margin: .65rem 0 0; color: var(--text-muted); font-size: .9rem; }
+.portrait-rule { width: 1.65rem; height: 2px; background: var(--accent); }
+.screen-link { display: block; color: var(--accent-text); border-radius: var(--radius); }
+.screen-caption { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: .45rem .25rem; font-size: .94rem; font-weight: 600; }
+.screen-link:hover .screen-action, .walk-full { text-decoration: underline; text-underline-offset: .2em; }
+#walkthrough { width: min(65rem,calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; margin: auto; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+#walkthrough::backdrop { background: rgb(15 17 23 / .76); }
+body:has(#walkthrough[open]) { overflow: hidden; }
+.walk-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.4rem; border-bottom: 1px solid var(--border); }
+.walk-heading p { color: var(--text-muted); font-size: .9rem; }
+.walk-heading h2 { font-size: clamp(1.35rem,3vw,2.1rem); }
+.walk-close, .walk-steps button { cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; }
+.walk-close { width: 44px; height: 44px; border-radius: 50%; font-size: 1.65rem; }
+.walk-body { padding: clamp(.85rem,2vw,1.5rem); display: grid; grid-template-columns: minmax(0,2.4fr) minmax(12rem,1fr); gap: 1.3rem; align-items: start; }
+.walk-canvas { position: relative; border: 1px solid var(--border); overflow: hidden; border-radius: .45rem; }
+.walk-canvas img { width: 100%; height: auto; display: block; }
+.walk-region { position: absolute; pointer-events: none; border: 3px solid #4448ad; border-radius: .3rem; box-shadow: 0 0 0 1px white, inset 0 0 0 1px white; }
+.walk-steps { display: flex; flex-wrap: wrap; gap: .4rem; }
+.walk-steps button { min-height: 44px; border-radius: .5rem; padding: .4rem .65rem; font-size: .875rem; }
+.walk-steps button[aria-pressed="true"] { background: var(--button-face); border-color: var(--button-face); color: var(--on-accent); }
+.walk-detail { padding-block: 1rem; }
+.walk-full { color: var(--accent-text); font-size: .9rem; }
+@media (max-width: 48rem) {
+  .walk-body { grid-template-columns: 1fr; gap: .85rem; }
+  .walk-heading { padding: .75rem 1rem; }
 }
