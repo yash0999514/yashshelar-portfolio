@@ -1,0 +1,49 @@
+{
+  "redirects": [
+    {
+      "source": "/assets",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/og-image.webp",
+      "destination": "/assets/selected-work-2026.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/portfolio-overview-v6.jpg",
+      "destination": "/assets/selected-work-2026.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/portfolio-preview-v5.png",
+      "destination": "/assets/selected-work-2026.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/speech-cover.webp",
+      "destination": "/assets/project-4.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/vaultx-cover.webp",
+      "destination": "/assets/project-3-vaultx.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/style.css",
+      "destination": "/style.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/script.js",
+      "destination": "/script.js",
+      "permanent": true
+    }
+  ]
+}
