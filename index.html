@@ -153,6 +153,7 @@
         <div class="work-layout">
         <aside class="project-index">
           <nav class="desktop-index" aria-label="Project index">
+              <a href="#pdfpilot"><img src="assets/pdfpilot-edit.webp" alt="" width="56" height="36" loading="lazy"><span>PDFPilot</span></a>
               <a href="#ai-doc"><img src="assets/project-1.webp" alt="" width="56" height="36" loading="lazy"><span>AI DOC</span></a>
               <a href="#requisitions"><img src="assets/project-2.webp" alt="" width="56" height="36" loading="lazy"><span>Requisition Portal</span></a>
               <a href="#vaultx"><img src="assets/project-3-vaultx.webp" alt="" width="56" height="36" loading="lazy"><span>VaultX</span></a>
@@ -161,6 +162,7 @@
           <details class="mobile-index">
             <summary>Jump to project</summary>
             <nav aria-label="Project index">
+              <a href="#pdfpilot"><img src="assets/pdfpilot-edit.webp" alt="" width="56" height="36" loading="lazy"><span>PDFPilot</span></a>
               <a href="#ai-doc"><img src="assets/project-1.webp" alt="" width="56" height="36" loading="lazy"><span>AI DOC</span></a>
               <a href="#requisitions"><img src="assets/project-2.webp" alt="" width="56" height="36" loading="lazy"><span>Requisition Portal</span></a>
               <a href="#vaultx"><img src="assets/project-3-vaultx.webp" alt="" width="56" height="36" loading="lazy"><span>VaultX</span></a>
@@ -169,10 +171,36 @@
           </details>
         </aside>
         <div class="works">
-        <!-- Project 01: AI-DOC-ANALYZE -->
-        <article id="ai-doc" class="project-card project-card--lavender reveal" data-tilt>
+        <!-- Project 01: PDFPilot -->
+        <article id="pdfpilot" class="project-card project-card--beige reveal" data-tilt>
           <div class="project-card__content">
             <span class="project-card__number">01</span>
+            <div class="project-card__meta"><span class="project-card__category">Full-stack web app</span></div>
+            <h3 class="project-card__title">PDFPilot</h3>
+            <p class="project-card__desc">Give a PDF a plain-language instruction to merge files, extract pages or change a heading. PDFPilot checks whether replacement text fits the original typeface and size, then lets you compare both versions before saving.</p>
+            <div class="project-card__tech">
+              <span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">JavaScript</span><span class="pill">SQLite</span><span class="pill">PyMuPDF</span>
+            </div>
+            <div class="project-card__links">
+              <a href="assets/pdfpilot-original.pdf" target="_blank" rel="noopener" class="project-link project-link--secondary">Open original PDF</a>
+              <a href="assets/pdfpilot-edited.pdf" target="_blank" rel="noopener" class="project-link">Open edited PDF</a>
+            </div>
+          </div>
+          <div class="project-card__preview">
+            <a class="screen-link" href="assets/pdfpilot-edit.webp" aria-label="Compare the original and edited PDF headings">
+              <div class="browser-mockup">
+                <div class="browser-mockup__bar"><span class="browser-mockup__dot"></span><span class="browser-mockup__dot"></span><span class="browser-mockup__dot"></span><span class="browser-mockup__url">PDFPilot · Text replacement</span></div>
+                <img src="assets/pdfpilot-edit.webp" alt="The original page says Field Notes. The edited page says Lab Notes at the same size and position." width="1200" height="674" loading="lazy" decoding="async" class="project-card__img">
+              </div>
+              <span class="screen-caption"><span class="screen-action">Compare the edit</span><span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 02: AI-DOC-ANALYZE -->
+        <article id="ai-doc" class="project-card project-card--lavender reveal" data-tilt>
+          <div class="project-card__content">
+            <span class="project-card__number">02</span>
             <div class="project-card__meta">
               <span class="project-card__category">Full-stack web app</span>
               <span class="project-card__status project-card__status--oss">Public source</span>
@@ -211,10 +239,10 @@
           </div>
         </article>
 
-        <!-- Project 02: Student Requisition System -->
+        <!-- Project 03: Student Requisition System -->
         <article id="requisitions" class="project-card project-card--beige reveal" data-tilt>
           <div class="project-card__content">
-            <span class="project-card__number">02</span>
+            <span class="project-card__number">03</span>
             <div class="project-card__meta">
               <span class="project-card__category">Web app</span>
               <span class="project-card__status project-card__status--oss">Public source</span>
@@ -251,10 +279,10 @@
           </div>
         </article>
 
-        <!-- Project 03: VaultX -->
+        <!-- Project 04: VaultX -->
         <article id="vaultx" class="project-card project-card--lavender reveal" data-tilt>
           <div class="project-card__content">
-            <span class="project-card__number">03</span>
+            <span class="project-card__number">04</span>
             <div class="project-card__meta">
               <span class="project-card__category">Windows desktop app</span>
               <span class="project-card__status project-card__status--live">Source release</span>
@@ -297,10 +325,10 @@
           </nav>
         </article>
 
-        <!-- Project 04: Speech2Text -->
+        <!-- Project 05: Speech2Text -->
         <article id="speech-to-text" class="project-card project-card--beige reveal" data-tilt>
           <div class="project-card__content">
-            <span class="project-card__number">04</span>
+            <span class="project-card__number">05</span>
             <div class="project-card__meta">
               <span class="project-card__category">Desktop app</span>
               <span class="project-card__status project-card__status--oss">Public source</span>

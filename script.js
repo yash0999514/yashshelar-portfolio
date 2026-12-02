@@ -311,6 +311,10 @@
   const dialog = $('#walkthrough');
   if (typeof dialog.showModal === 'function') {
     const tours = {
+      pdfpilot: [
+        ['Original heading', 'The source PDF uses 43 pt Helvetica for “Field Notes”.', [4, 21, 40, 14]],
+        ['Edited heading', 'PDFPilot replaced the heading with “Lab Notes” at the same baseline and size. It checked the extracted text and compared the rendered pixels outside the edited area.', [53, 21, 40, 14]]
+      ],
       'ai-doc': [
         ['Source file', 'The document panel identifies the file and lets the reader download the original alongside the analysis.', [2, 12, 22, 69]],
         ['Summary', 'The overview brings the main purpose and summary together. The adjacent tabs separate key points, dates and obligations.', [27, 30, 41, 52]],
