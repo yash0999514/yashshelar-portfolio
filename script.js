@@ -261,9 +261,9 @@
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     const img = $('#vaultx .project-card__img');
-    img.src = link.href;
+    img.src = link.dataset.preview || link.href;
     $('#vaultx .screen-link').href = link.href;
-    img.alt = link.dataset.alt;
+    img.alt = link.dataset.previewAlt || link.dataset.alt;
     for (const item of $$('a', gallery)) {
       if (item === link) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
@@ -312,8 +312,9 @@
   if (typeof dialog.showModal === 'function') {
     const tours = {
       drivepdf: [
-        ['Original heading', 'The source PDF uses 43 pt Helvetica for “Field Notes”.', [4, 21, 40, 14]],
-        ['Edited heading', 'DrivePDF replaced the heading with “Lab Notes” at the same baseline and size. It checked the extracted text and compared the rendered pixels outside the edited area.', [53, 21, 40, 14]]
+        ['Chat command', 'Ask DrivePDF to replace “Field Notes” with “Lab Notes” on page 1.', [21.7, 23.4, 30.8, 8.4]],
+        ['Compare pages', 'The original is on the left. The new heading appears in the same position on the right.', [54.6, 21.5, 43, 15]],
+        ['Save changes', 'Save the edit, download a copy or discard the change.', [22, 49, 28.8, 9.6]]
       ],
       'ai-doc': [
         ['Source file', 'The document panel identifies the file and lets the reader download the original alongside the analysis.', [2, 12, 22, 69]],
@@ -346,10 +347,9 @@
     function selectStep(index) {
       const [label, note, bounds] = tours[selectedCard.id][index];
       const tabs = $$('.views a', selectedCard);
-      const source = tabs[index];
-      const screen = $('.project-card__img', selectedCard);
-      preview.src = source ? source.href : screen.src;
-      preview.alt = source ? source.dataset.alt : screen.alt;
+      const source = tabs[index] || $('.screen-link', selectedCard);
+      preview.src = source.href;
+      preview.alt = source.dataset.alt;
       fullSize.href = preview.src;
       ['left', 'top', 'width', 'height'].forEach((prop, i) => {
         region.style[prop] = bounds[i] + '%';

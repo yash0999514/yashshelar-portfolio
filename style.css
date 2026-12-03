@@ -912,7 +912,7 @@ ul { list-style: none; }
   color: #1a1a2e;
 }
 
-/* Browser mockup */
+/* Project previews */
 .project-card__preview {
   position: relative;
 }
@@ -924,40 +924,6 @@ ul { list-style: none; }
   box-shadow: var(--shadow-md);
   background: var(--surface);
   transition: all var(--duration) var(--ease);
-}
-
-.browser-mockup__bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--border);
-}
-
-.browser-mockup__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--border);
-}
-
-.browser-mockup__dot:nth-child(1) { background: #ef4444; }
-.browser-mockup__dot:nth-child(2) { background: #eab308; }
-.browser-mockup__dot:nth-child(3) { background: #22c55e; }
-
-.browser-mockup__url {
-  margin-left: 10px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  background: var(--surface);
-  padding: 3px 12px;
-  border-radius: var(--radius-sm);
-  flex: 1;
-  max-width: 240px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .project-card__img {
